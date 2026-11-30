@@ -1,61 +1,52 @@
 # Git ve GitHub Uygulamalı Eğitim
 
-Bu repo, sıfırdan Git ve GitHub öğrenmek için küçük bir Python projesi üzerinden hazırlanmıştır.
+Bu depo, Git'i sıfırdan öğrenmek ve GitHub üzerinde ekip çalışmasının temel akışını uygulamak için hazırlanmıştır. Komutları kendi bilgisayarınızda çalıştırın; örnek proje üzerinden commit, branch, merge ve uzak depoya gönderme adımlarını deneyin.
 
 ## İçerik
-- Git nedir, GitHub nedir? (kavramlar)
-- `git init`, `status`, `add`, `commit`, `log`
-- `.gitignore`, branch, merge ve conflict
-- GitHub'a push, clone, pull
-- Pull Request, Issue ve README
 
-## Başlangıç
-Python 3.10+ önerilir.
+| Sıra | Dosya | Konu |
+|---|---|---|
+| 1 | `lessons/01_git_basics.md` | Git nedir, init, status, add, commit, log |
+| 2 | `lessons/02_github_remote.md` | GitHub deposu, remote, push, clone, pull |
+| 3 | `lessons/03_branch_merge.md` | Branch, merge ve çatışma çözme |
+| 4 | `lessons/04_collaboration.md` | Pull Request, Issue ve ekip akışı |
+| 5 | `lessons/05_practice.md` | Baştan sona uygulama ve görevler |
+| `src/` | Çalıştırılabilir mini Python projesi | Git ile takip edilecek örnek kod |
+
+## Gereksinimler
+
+- Git: https://git-scm.com/downloads
+- GitHub hesabı: https://github.com
+- Python 3.10+ (yalnızca örnek Python projesini çalıştırmak için)
+- Bir terminal (Windows PowerShell, macOS Terminal veya Linux terminali)
+
+Git kurulumunu kontrol edin:
+
 ```bash
-python src/hello.py
+git --version
 ```
 
-## Eğitmen akışı
-1. `git init` ile klasörü repository yapın.
-2. `git status` çıktısını gösterin.
-3. `git add README.md src/hello.py` ve `git commit -m "İlk commit"` yapın.
-4. `src/hello.py` dosyasını değiştirip yeni commit oluşturun.
-5. `git switch -c feature/selamlama` ile branch açın.
-6. Branch üzerinde değişiklik yapıp commit edin, ana branch'e merge edin.
-7. GitHub'da repo oluşturup remote ekleyin ve push edin.
-8. İkinci katılımcıyla Pull Request ve Issue örneği yapın.
+## Hızlı başlangıç
 
-## Örnek komutlar
 ```bash
-git init
+# Depoyu bilgisayarınıza indirin
+# GitHub sayfasında Code > HTTPS adresini kopyalayın.
+git clone https://github.com/KULLANICI_ADI/git-github-egitimi.git
+cd git-github-egitimi
+
+# Örnek uygulamayı çalıştırın
+python src/main.py
+
+# Depo durumunu inceleyin
 git status
-git add .
-git commit -m "İlk commit"
-git log --oneline
-git branch
-git switch -c feature/yeni-mesaj
-# dosyayı değiştirip commit edin
-git add . && git commit -m "Mesaj güncellendi"
-git switch main
-git merge feature/yeni-mesaj
 ```
 
-> Ana branch adı `main` değilse `git branch -M main` ile adlandırabilirsiniz.
+## Eğitim akışı
 
-## GitHub'a bağlama
-GitHub üzerinde boş bir repo açtıktan sonra:
-```bash
-git remote add origin https://github.com/KULLANICI/REPO.git
-git branch -M main
-git push -u origin main
-```
-Repo klonlamak:
-```bash
-git clone https://github.com/KULLANICI/REPO.git
-```
+1. `lessons/01_git_basics.md` dosyasını takip ederek yerel depo oluşturun.
+2. Bir dosyayı değiştirin, `git diff` ile farkı inceleyin ve commit oluşturun.
+3. GitHub'da boş bir repo açıp `lessons/02_github_remote.md` adımlarını uygulayın.
+4. Yeni branch açıp değişiklik yapın ve merge edin.
+5. `lessons/05_practice.md` içindeki mini projeyi tamamlayın.
 
-## Mini alıştırmalar
-- Mesajı kullanıcıdan alacak şekilde `src/hello.py` dosyasını değiştir.
-- `feature` branch'inde farklı bir değişiklik yap.
-- İki branch'te aynı satırı değiştirerek merge conflict üret ve birlikte çöz.
-- GitHub Issue açıp çözüm için branch ve Pull Request oluştur.
+> Not: Git komutları terminalde çalıştırılır. Markdown ders dosyaları komutları ve beklenen sonuçları açıklar; örnek Python uygulaması ise Git ile sürümlenecek çalışma dosyasıdır.
